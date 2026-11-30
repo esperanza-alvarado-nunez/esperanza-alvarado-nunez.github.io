@@ -12,7 +12,7 @@ Sitio estático (HTML, CSS y JavaScript). No necesita instalar nada.
 ## Qué editar
 - `js/data.js`: textos de todos los proyectos (español e inglés), tu correo y tu LinkedIn.
   - Pega tu enlace de LinkedIn en `SITE.linkedin`. Mientras esté vacío, no aparece en ningún lado.
-- `img/logo.jpg`: la imagen del menú. `img/foto-intervenida.jpg`: la foto de "Quién soy".
+- `img/logo.png`: la imagen del menú. `img/foto-intervenida.jpg`: la foto de "Quién soy".
 - `files/`: tu CV y tu portafolio en PDF (si los actualizas, mantén los mismos nombres).
 
 ## Cómo agregar imágenes a un proyecto

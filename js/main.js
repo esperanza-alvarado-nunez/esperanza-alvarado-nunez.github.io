@@ -1,5 +1,5 @@
 /* ============================================================
-   Lógica del sitio: menú, galería, proyecto, vitrina, idioma.
+   Lógica del sitio: menú, galería, proyecto, vitrina, idioma, zoom.
    No necesitas editar este archivo para agregar proyectos.
    ============================================================ */
 (function () {
@@ -18,7 +18,7 @@
     const cur = (p) => (page === p ? ' aria-current="page"' : "");
     const li = SITE.linkedin ? `<a href="${esc(SITE.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>` : "";
     return `<header class="header">
-      <a class="logo" href="index.html" aria-label="${esc(SITE.short)}"><img src="img/logo.jpg" alt="${esc(SITE.short)}"></a>
+      <a class="logo" href="index.html" aria-label="${esc(SITE.short)}"><img src="${SITE.logo}" alt="${esc(SITE.short)}"></a>
       <nav class="nav">
         <a href="index.html"${page === "home" || page === "project" ? ' aria-current="page"' : ""}>${t("projects")}</a>
         <a href="quien-soy.html"${cur("about")}>${t("about")}</a>
@@ -38,7 +38,7 @@
   function footer() {
     const li = SITE.linkedin ? `<a href="${esc(SITE.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>` : "";
     return `<footer class="footer">
-      <a class="f-logo" href="index.html"><img src="img/logo.jpg" alt="${esc(SITE.short)}"></a>
+      <a class="f-logo" href="index.html"><img src="${SITE.logo}" alt="${esc(SITE.short)}"></a>
       <div class="f-col"><h4>${t("contact")}</h4><span>${t("location")}</span><a href="mailto:${SITE.email}">${SITE.email}</a>${li}</div>
       <div class="f-col"><h4>${t("downloads")}</h4><a href="${SITE.cv}" download>${t("downloadCv")}</a><a href="${SITE.portfolioPdf}" download>${t("downloadPdf")}</a></div>
       <div class="f-col"><h4>Idioma / Language</h4>
@@ -73,26 +73,21 @@
     const slug = new URLSearchParams(location.search).get("p");
     const p = PROJECTS.find((x) => x.slug === slug) || PROJECTS[0];
     document.title = `${p.title[lang]} · ${SITE.short}`;
-
-    const facts = [
-      ["client", p.client], ["year", p.year], ["role", p.role], ["team", p.team], ["result", p.result]
-    ].filter((f) => f[1]).map((f) => `<div><dt>${t(f[0])}</dt><dd>${esc(f[1][lang])}</dd></div>`).join("");
-
-    const story = p.caseStudy ? ["problem", "objective", "process", "decisions", "learnings"]
-      .map((k) => `<div class="sec reveal"><h3>${t(k)}</h3><p>${esc(p[k][lang])}</p></div>`).join("") : "";
-
     const others = PROJECTS.filter((x) => x.slug !== p.slug);
 
     return `<main>
       <section class="proj-head">
         <h1>${esc(p.title[lang])}</h1>
-        <div class="meta">${p.caseStudy ? `<span class="badge">${t("caseStudy")}</span><br>` : ""}${p.num} · ${esc(p.kind[lang])} · ${esc(p.year[lang])}</div>
+        <div class="meta">${p.num} · ${esc(p.kind[lang])}</div>
       </section>
       ${p.collection ? collectionBlock(p) : ""}
-      <section class="images" id="images">${imagesFor(p)}</section>
+      <section class="${p.collection ? "collage-wrap" : "images"}" id="images">${imagesFor(p)}</section>
       <section class="info">
-        <div class="facts reveal"><dl>${facts}</dl></div>
-        <div class="story">${story}</div>
+        <dl class="facts reveal">
+          <div><dt>${t("year")}</dt><dd>${esc(p.year[lang])}</dd></div>
+          <div><dt>${t("role")}</dt><dd>${esc(p.role[lang])}</dd></div>
+        </dl>
+        <div class="desc reveal"><p>${esc(p.desc[lang])}</p></div>
       </section>
       <section class="vit">
         <div class="vit-top"><h2>${t("keepExploring")}</h2><span class="hint">${t("drag")}</span></div>
@@ -116,12 +111,12 @@
   function imagesFor(p) {
     if (p.collection) {
       const c = p.collection.find((x) => x.id === state.issue) || p.collection[0];
-      let out = "";
-      for (let i = 1; i <= c.pages; i++) {
-        const n = String(i).padStart(2, "0");
-        out += `<img src="${c.folder}/${n}.jpg" alt="${esc(c.label[lang])} — ${i}" loading="lazy">`;
-      }
-      return out;
+      const ratios = COLLECTIONS[c.id] || [];
+      const shots = ratios.map((r, i) => {
+        const n = String(i + 1).padStart(2, "0");
+        return `<li class="shot" style="--r:${r}"><img src="${c.folder}/${n}.jpg" alt="${esc(c.label[lang])} — ${i + 1}" loading="lazy" data-full="${c.folder}/${n}.jpg"></li>`;
+      }).join("");
+      return `<p class="zoom-hint">${t(matchMedia("(hover: hover)").matches ? "zoomHint" : "zoomHintTouch")}</p><ul class="collage">${shots}</ul>`;
     }
     return `<div class="ph ph-${p.ph}"><span>${t("placeholderNote")}</span></div>
             <div class="ph ph-${p.ph === "y" ? "b" : "y"} tall"><span>${t("placeholderNote")}</span></div>
@@ -130,14 +125,24 @@
 
   function about() {
     document.title = `${t("aboutTitle")} · ${SITE.short}`;
-    const st = UI[lang].aboutStatement;
+    const rows = ABOUT_ROWS.map((r) => `
+      <div class="a-row reveal">
+        <div class="a-label">${esc(r.label[lang])}</div>
+        <div class="a-items">${r.items.map((it) => `
+          <div class="a-item">
+            ${it.dots != null ? `<span class="a-name">${esc(it.title[lang])}</span><span class="dots" aria-label="${it.dots}/5">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= it.dots ? "on" : ""}"></i>`).join("")}</span>`
+              : `<strong>${esc(it.title[lang])}</strong>${it.sub ? `<span class="sub-g">${esc(it.sub[lang])}</span>` : ""}${it.note ? `<span class="sub-g">${esc(it.note[lang])}</span>` : ""}`}
+          </div>`).join("")}
+        </div>
+      </div>`).join("");
     return `<main><section class="about">
       <h1>${t("aboutTitle")}</h1>
       <div class="photo reveal"><img src="img/foto-intervenida.jpg" alt=""></div>
       <div class="txt reveal">
-        <p class="statement"><mark>${esc(st)}</mark></p>
-        ${UI[lang].aboutBody.map((x) => `<p>${esc(x)}</p>`).join("")}
+        <p class="statement"><mark>${esc(UI[lang].aboutStatement)}</mark></p>
+        <p>${esc(UI[lang].aboutIntro)}</p>
       </div>
+      <div class="a-table">${rows}</div>
     </section></main>${cta()}`;
   }
 
@@ -179,6 +184,7 @@
       document.querySelectorAll(".coll-btn").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
       const p = PROJECTS.find((x) => x.slug === new URLSearchParams(location.search).get("p"));
       $("#images").innerHTML = imagesFor(p);
+      bindCollage();
       $("#images").scrollIntoView({ behavior: "smooth", block: "start" });
     }));
     // aparecer al hacer scroll
@@ -193,7 +199,48 @@
       window.addEventListener("pointerup", () => { down = false; tr.classList.remove("drag"); });
       tr.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
     }
+    bindCollage();
     parallax();
+  }
+
+  /* collage de La Lengua: la página se agranda al pasar el cursor; clic = pantalla completa */
+  function bindCollage() {
+    const canHover = matchMedia("(hover: hover)").matches;
+    document.querySelectorAll(".collage .shot").forEach((li) => {
+      const img = li.querySelector("img");
+      if (canHover) {
+        li.addEventListener("mouseenter", () => {
+          const r = li.getBoundingClientRect();
+          const nw = img.naturalWidth || r.width * 2, nh = img.naturalHeight || r.height * 2;
+          const maxH = (innerHeight - 110) * 0.96, maxW = innerWidth * 0.92;
+          let z = Math.min(maxH / r.height, maxW / r.width, nh / r.height * 1.1, 4.2);
+          z = Math.max(z, 1.4);
+          const w = r.width * z, h = r.height * z;
+          const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+          let dx = 0, dy = 0;
+          if (cx - w / 2 < 12) dx = 12 - (cx - w / 2);
+          if (cx + w / 2 > innerWidth - 12) dx = innerWidth - 12 - (cx + w / 2);
+          const top = 96;
+          if (cy - h / 2 < top) dy = top - (cy - h / 2);
+          if (cy + h / 2 > innerHeight - 12) dy = innerHeight - 12 - (cy + h / 2);
+          img.style.transform = `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) scale(${z.toFixed(3)})`;
+          li.classList.add("hot");
+        });
+        li.addEventListener("mouseleave", () => { img.style.transform = ""; li.classList.remove("hot"); });
+      }
+      li.addEventListener("click", () => openBox(img.dataset.full, img.alt));
+    });
+  }
+
+  function openBox(src, alt) {
+    const box = document.createElement("div");
+    box.className = "lightbox";
+    box.innerHTML = `<button aria-label="${esc(t("close"))}">×</button><img src="${src}" alt="${esc(alt)}">`;
+    const close = () => { box.remove(); document.removeEventListener("keydown", onKey); };
+    const onKey = (e) => { if (e.key === "Escape") close(); };
+    box.addEventListener("click", close);
+    document.addEventListener("keydown", onKey);
+    document.body.appendChild(box);
   }
 
   // movimiento sutil de las obras de la galería
@@ -207,7 +254,6 @@
       items.forEach((el) => {
         const r = el.getBoundingClientRect();
         const off = (r.top + r.height / 2 - mid) * parseFloat(el.dataset.speed) * 0.06;
-        el.style.setProperty("--py", off.toFixed(1) + "px");
         el.style.translate = `0 ${off.toFixed(1)}px`;
       });
     };
