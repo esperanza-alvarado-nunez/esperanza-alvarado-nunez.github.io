@@ -81,7 +81,8 @@
         <div class="meta">${p.num} · ${esc(p.kind[lang])}</div>
       </section>
       ${p.collection ? collectionBlock(p) : ""}
-      <section class="${p.collection ? "collage-wrap" : "images"}" id="images">${imagesFor(p)}</section>
+      <section class="${p.collection ? "collage-wrap" : p.shots ? "collage-wrap" + ((COLLECTIONS[p.shots.key] || []).length <= 6 ? " few" : "") : "images"}" id="images">${imagesFor(p)}</section>
+      ${p.video ? `<section class="vid"><video src="${p.video.src}" poster="${p.video.poster}" controls playsinline preload="metadata"></video></section>` : ""}
       <section class="info">
         <dl class="facts reveal">
           <div><dt>${t("year")}</dt><dd>${esc(p.year[lang])}</dd></div>
@@ -116,7 +117,14 @@
         const n = String(i + 1).padStart(2, "0");
         return `<li class="shot" style="--r:${r}"><img src="${c.folder}/${n}.jpg" alt="${esc(c.label[lang])} — ${i + 1}" loading="lazy" data-full="${c.folder}/${n}.jpg"></li>`;
       }).join("");
-      return `<p class="zoom-hint">${t(matchMedia("(hover: hover)").matches ? "zoomHint" : "zoomHintTouch")}</p><ul class="collage">${shots}</ul>`;
+      return `<ul class="collage">${shots}</ul>`;
+    }
+    if (p.shots) {
+      const shots = (COLLECTIONS[p.shots.key] || []).map((r, i) => {
+        const n = String(i + 1).padStart(2, "0");
+        return `<li class="shot" style="--r:${r}"><img src="${p.shots.folder}/${n}.jpg" alt="${esc(p.title[lang])} — ${i + 1}" loading="lazy" data-full="${p.shots.folder}/${n}.jpg"></li>`;
+      }).join("");
+      return `<ul class="collage">${shots}</ul>`;
     }
     return `<div class="ph ph-${p.ph}"><span>${t("placeholderNote")}</span></div>
             <div class="ph ph-${p.ph === "y" ? "b" : "y"} tall"><span>${t("placeholderNote")}</span></div>
@@ -136,13 +144,16 @@
         </div>
       </div>`).join("");
     return `<main><section class="about">
-      <h1>${t("aboutTitle")}</h1>
-      <div class="photo reveal"><img src="img/foto-intervenida.jpg" alt=""></div>
-      <div class="txt reveal">
-        <p class="statement"><mark>${esc(UI[lang].aboutStatement)}</mark></p>
-        <p>${esc(UI[lang].aboutIntro)}</p>
+      <h1 class="sr">${t("aboutTitle")}</h1>
+      <div class="photo reveal"><img src="img/foto-intervenida.jpg" alt="${esc(SITE.name)}"></div>
+      <div class="about-right">
+        <div class="txt reveal">
+          <p class="name">${esc(SITE.name)}</p>
+          <p>${esc(UI[lang].aboutIntro)}</p>
+          <p>${esc(UI[lang].aboutIntro2)}</p>
+        </div>
+        <div class="a-table">${rows}</div>
       </div>
-      <div class="a-table">${rows}</div>
     </section></main>${cta()}`;
   }
 
@@ -206,15 +217,15 @@
   /* collage de La Lengua: la página se agranda al pasar el cursor; clic = pantalla completa */
   function bindCollage() {
     const canHover = matchMedia("(hover: hover)").matches;
-    document.querySelectorAll(".collage .shot").forEach((li) => {
+    const all = [...document.querySelectorAll(".collage .shot img")].map((im) => ({ src: im.dataset.full, alt: im.alt }));
+    document.querySelectorAll(".collage .shot").forEach((li, idx) => {
       const img = li.querySelector("img");
       if (canHover) {
         li.addEventListener("mouseenter", () => {
           const r = li.getBoundingClientRect();
           const nw = img.naturalWidth || r.width * 2, nh = img.naturalHeight || r.height * 2;
           const maxH = (innerHeight - 110) * 0.96, maxW = innerWidth * 0.92;
-          let z = Math.min(maxH / r.height, maxW / r.width, nh / r.height * 1.1, 4.2);
-          z = Math.max(z, 1.4);
+          let z = Math.min(1.45, maxH / r.height, maxW / r.width, nh / r.height * 1.1);
           const w = r.width * z, h = r.height * z;
           const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
           let dx = 0, dy = 0;
@@ -228,19 +239,49 @@
         });
         li.addEventListener("mouseleave", () => { img.style.transform = ""; li.classList.remove("hot"); });
       }
-      li.addEventListener("click", () => openBox(img.dataset.full, img.alt));
+      li.addEventListener("click", () => openBox(all, idx));
     });
   }
 
-  function openBox(src, alt) {
+  function openBox(list, start) {
+    let i = start;
     const box = document.createElement("div");
     box.className = "lightbox";
-    box.innerHTML = `<button aria-label="${esc(t("close"))}">×</button><img src="${src}" alt="${esc(alt)}">`;
-    const close = () => { box.remove(); document.removeEventListener("keydown", onKey); };
-    const onKey = (e) => { if (e.key === "Escape") close(); };
-    box.addEventListener("click", close);
+    const ic = (d) => `<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+    box.innerHTML = `
+      <button class="lb-btn lb-close" aria-label="${esc(t("close"))}">${ic("M5 5l14 14M19 5L5 19")}</button>
+      <button class="lb-btn lb-prev" aria-label="${esc(t("prev"))}">${ic("M15 4l-8 8 8 8")}</button>
+      <img alt="">
+      <button class="lb-btn lb-next" aria-label="${esc(t("next"))}">${ic("M9 4l8 8-8 8")}</button>
+      <div class="lb-count"></div>`;
+    const img = box.querySelector("img"), cnt = box.querySelector(".lb-count");
+    const show = (n) => {
+      i = (n + list.length) % list.length;
+      img.src = list[i].src; img.alt = list[i].alt;
+      cnt.textContent = `${i + 1} / ${list.length}`;
+      [list[(i + 1) % list.length], list[(i - 1 + list.length) % list.length]].forEach((x) => { new Image().src = x.src; });
+    };
+    const close = () => { box.remove(); document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
+    const onKey = (e) => {
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowRight") show(i + 1);
+      else if (e.key === "ArrowLeft") show(i - 1);
+    };
+    box.querySelector(".lb-close").addEventListener("click", close);
+    box.querySelector(".lb-prev").addEventListener("click", (e) => { e.stopPropagation(); show(i - 1); });
+    box.querySelector(".lb-next").addEventListener("click", (e) => { e.stopPropagation(); show(i + 1); });
+    box.addEventListener("click", (e) => { if (e.target === box) close(); });
+    let sx = null;
+    box.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener("touchend", (e) => {
+      if (sx == null) return;
+      const dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
+    });
     document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
     document.body.appendChild(box);
+    show(i);
   }
 
   // movimiento sutil de las obras de la galería

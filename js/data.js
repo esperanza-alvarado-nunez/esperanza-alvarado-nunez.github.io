@@ -28,11 +28,11 @@ const UI = {
     rights: "Todos los derechos reservados", location: "Santiago, Chile",
     contactIntro: "Cuéntame de tu proyecto.",
     aboutTitle: "Quién soy",
-    aboutStatement: "DISEÑADORA GRÁFICA EN FORMACIÓN. EDITORIAL, INFORMACIÓN E IDENTIDAD.",
-    aboutIntro: "Soy estudiante de Diseño en la Universidad de Chile, con mención en Visualidad y Medios. Trabajo piezas editoriales, identidades y diseño de información, y me gusta que cada pieza tenga coherencia entre idea, imagen y color.",
+    aboutIntro: "Soy estudiante de diseño con mención Visualidad y Medios en la Universidad de Chile, interesada en cómo el diseño puede transformar ideas en experiencias claras y significativas. Mi trabajo se desarrolla principalmente en branding, diseño editorial y proyectos de investigación, explorando formas de comunicar información de manera visual, comprensible y atractiva.",
+    aboutIntro2: "Entiendo el diseño como un proceso que implica observar, investigar, experimentar y ajustar.",
     placeholderNote: "Imagen de relleno · aquí va tu material",
-    zoomHint: "Pasa el cursor sobre una página para verla en detalle · clic para abrir",
-    zoomHintTouch: "Toca una página para verla en detalle",
+    prev: "Anterior",
+    next: "Siguiente",
     close: "Cerrar"
   },
   en: {
@@ -45,11 +45,11 @@ const UI = {
     rights: "All rights reserved", location: "Santiago, Chile",
     contactIntro: "Tell me about your project.",
     aboutTitle: "About",
-    aboutStatement: "GRAPHIC DESIGNER IN TRAINING. EDITORIAL, INFORMATION AND IDENTITY.",
-    aboutIntro: "I'm a design student at Universidad de Chile, specializing in Visuality and Media. I work on editorial pieces, identities and information design, and I like every piece to be coherent in idea, image and colour.",
+    aboutIntro: "I'm a design student specializing in Visuality and Media at Universidad de Chile, interested in how design can turn ideas into clear and meaningful experiences. My work focuses mainly on branding, editorial design and research projects, exploring ways of communicating information that are visual, understandable and appealing.",
+    aboutIntro2: "I understand design as a process that involves observing, researching, experimenting and adjusting.",
     placeholderNote: "Placeholder image · your material goes here",
-    zoomHint: "Hover a page to see it in detail · click to open",
-    zoomHintTouch: "Tap a page to see it in detail",
+    prev: "Previous",
+    next: "Next",
     close: "Close"
   }
 };
@@ -94,15 +94,6 @@ const ABOUT_ROWS = [
     ]
   },
   {
-    label: { es: "Experiencia", en: "Experience" },
-    items: [
-      { title: { es: "Práctica laboral · CINCEL", en: "Internship · CINCEL" }, note: { es: "2026 · Proyectos de diseño gráfico y UX, piezas editoriales y memorias corporativas.", en: "2026 · Graphic design and UX projects, editorial pieces and corporate reports." } },
-      { title: { es: "Diseño y diagramación · Revista La Lengua", en: "Design and layout · La Lengua Magazine" }, note: { es: "2026 · Composiciones editoriales y narrativa visual, con texto, ilustración y recursos gráficos.", en: "2026 · Editorial compositions and visual storytelling, combining text, illustration and graphic resources." } },
-      { title: { es: "Identidad y sistema visual · Red Camina (Universidad de Toronto)", en: "Identity and visual system · Red Camina (University of Toronto)" }, note: { es: "2025–2026 · Identidad, plantillas para presentaciones y publicaciones, y aplicación en plataformas digitales.", en: "2025–2026 · Identity, presentation and publication templates, and application on digital platforms." } },
-      { title: { es: "Diseño visual · Simposio latinoamericano (Chile–Canadá)", en: "Visual design · Latin American Symposium (Chile–Canada)" }, note: { es: "2025 · Identidad y piezas de difusión en formatos digitales e impresos.", en: "2025 · Identity and promotional pieces in digital and printed formats." } }
-    ]
-  },
-  {
     label: { es: "Voluntariado", en: "Volunteering" },
     items: [
       { title: { es: "Experiencia internacional", en: "International experience" }, note: { es: "2016–2017 · Asistente de enseñanza de inglés en una escuela primaria en Yogyakarta, Indonesia; apoyo en construcción en Blue Lagoon Resort, Koh Chang, Tailandia; apoyo a migrantes latinoamericanos en IRMO, Londres.", en: "2016–2017 · English teaching assistant at a primary school in Yogyakarta, Indonesia; construction support at Blue Lagoon Resort, Koh Chang, Thailand; support for Latin American migrants at IRMO, London." } }
@@ -138,6 +129,8 @@ const PROJECTS = [
     slug: "red-camina",
     num: "02",
     ph: "b",
+    cover: "img/redcamina/cover.jpg",
+    shots: { folder: "img/redcamina", key: "redcamina" },
     ratio: "1/1",
     title: { es: "Red Camina", en: "Red Camina" },
     kind: { es: "Identidad · Presentaciones · Boletín", en: "Identity · Presentations · Newsletter" },
@@ -152,6 +145,8 @@ const PROJECTS = [
     slug: "simposio-latinoamericano",
     num: "03",
     ph: "g",
+    cover: "img/simposio/cover.jpg",
+    shots: { folder: "img/simposio", key: "simposio" },
     ratio: "3/4",
     title: { es: "Simposio latinoamericano", en: "Latin American Symposium" },
     kind: { es: "Gráfica de evento · Identidad", en: "Event graphics · Identity" },
@@ -166,6 +161,8 @@ const PROJECTS = [
     slug: "kuruf",
     num: "04",
     ph: "y",
+    cover: "img/kuruf/cover.jpg",
+    shots: { folder: "img/kuruf", key: "kuruf" },
     ratio: "4/5",
     title: { es: "Kürüf", en: "Kürüf" },
     kind: { es: "Libro · Afiche · Traje · Logo", en: "Book · Poster · Costume · Logo" },
@@ -180,7 +177,10 @@ const PROJECTS = [
     slug: "fotografia-analoga",
     num: "05",
     ph: "b",
-    ratio: "1/1",
+    cover: "img/analoga/cover.jpg",
+    shots: { folder: "img/analoga", key: "analoga" },
+    video: { src: "img/analoga/proceso.mp4", poster: "img/analoga/poster.jpg" },
+    ratio: "4/3",
     title: { es: "Fotografía análoga", en: "Analog photography" },
     kind: { es: "Libro infográfico", en: "Infographic book" },
     year: { es: "2025", en: "2025" },
@@ -194,7 +194,9 @@ const PROJECTS = [
     slug: "ia-y-alimentacion",
     num: "06",
     ph: "g",
-    ratio: "3/4",
+    cover: "img/ia/cover.jpg",
+    shots: { folder: "img/ia", key: "ia" },
+    ratio: "2/3",
     title: { es: "IA y alimentación", en: "AI and food" },
     kind: { es: "Infografía · Stand interactivo", en: "Infographic · Interactive stand" },
     year: { es: "2025", en: "2025" },
@@ -202,20 +204,6 @@ const PROJECTS = [
     desc: {
       es: "Afiche y stand interactivo sobre la inteligencia artificial y la alimentación, pensado como una mesa chilena acogedora: tarjetas de alimentos, individuales con diseño de Lozapenco y posavasos impresos en 3D.",
       en: "A poster and interactive stand about artificial intelligence and food, designed as a welcoming Chilean table: food cards, placemats designed by Lozapenco and 3D-printed coasters."
-    }
-  },
-  {
-    slug: "kids4kids",
-    num: "07",
-    ph: "y",
-    ratio: "1/1",
-    title: { es: "Kids4Kids", en: "Kids4Kids" },
-    kind: { es: "Identidad de marca", en: "Brand identity" },
-    year: { es: "2025", en: "2025" },
-    role: { es: "Diseñadora", en: "Designer" },
-    desc: {
-      es: "Propuestas de logo para una tienda ficticia de ropa reutilizada de bebé, con una imagen amable y los colores definidos por el grupo.",
-      en: "Logo proposals for a fictional second-hand baby clothes shop, with a friendly look and the colours defined by the group."
     }
   }
 ];
