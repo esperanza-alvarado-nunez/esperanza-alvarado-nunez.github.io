@@ -82,7 +82,7 @@
     document.title = `${p.title[lang]} · ${SITE.short}`;
     const others = PROJECTS.filter((x) => x.slug !== p.slug);
 
-    return `<main>
+    return `<main>${marquee()}
       <section class="proj-head">
         <h1>${esc(p.title[lang])}</h1>
         <div class="meta">${p.num} · ${esc(p.kind[lang])}</div>
@@ -150,7 +150,7 @@
           </div>`).join("")}
         </div>
       </div>`).join("");
-    return `<main><section class="about">
+    return `<main>${marquee()}<section class="about">
       <h1 class="sr">${t("aboutTitle")}</h1>
       <div class="photo reveal"><img src="img/foto-intervenida.jpg" alt="${esc(SITE.name)}"></div>
       <div class="about-right">
@@ -167,7 +167,7 @@
   function contact() {
     document.title = `${t("contact")} · ${SITE.short}`;
     const li = SITE.linkedin ? `<li><a href="${esc(SITE.linkedin)}" target="_blank" rel="noopener">LinkedIn</a></li>` : "";
-    return `<main><section class="contact">
+    return `<main>${marquee()}<section class="contact">
       <h1>${t("contact")}</h1>
       <p>${t("contactIntro")}</p>
       <a class="big" href="mailto:${SITE.email}">${SITE.email}</a>
