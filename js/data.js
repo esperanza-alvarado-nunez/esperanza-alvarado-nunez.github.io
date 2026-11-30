@@ -10,7 +10,7 @@ const SITE = {
   name: "Esperanza Alvarado Núñez",
   short: "Esperanza A. N.",
   email: "eslialnu@gmail.com",
-  linkedin: "",                       // pega aquí tu enlace de LinkedIn (ej: "https://www.linkedin.com/in/tu-perfil")
+  linkedin: "https://www.linkedin.com/in/esperanza-alvarado-n%C3%BA%C3%B1ez-959887318",                       // pega aquí tu enlace de LinkedIn (ej: "https://www.linkedin.com/in/tu-perfil")
   cv: "files/CV_Esperanza_AN.pdf",
   portfolioPdf: "files/Portafolio_Esperanza_AN.pdf",
   logo: "img/logo.png",
@@ -126,8 +126,24 @@ const PROJECTS = [
     ]
   },
   {
-    slug: "red-camina",
+    slug: "kuruf",
     num: "02",
+    ph: "y",
+    cover: "img/kuruf/cover.jpg",
+    shots: { folder: "img/kuruf", key: "kuruf" },
+    ratio: "4/5",
+    title: { es: "Kürüf", en: "Kürüf" },
+    kind: { es: "Libro · Afiche · Traje · Logo", en: "Book · Poster · Costume · Logo" },
+    year: { es: "2025", en: "2025" },
+    role: { es: "Estudiante creadora", en: "Student creator" },
+    desc: {
+      es: "Superhéroe ficticio que combate la contaminación del aire de Quintero, creado a partir de una investigación del territorio. Incluye un libro, un afiche, el traje y el logo.",
+      en: "A fictional superhero who fights air pollution in Quintero, created from research into the territory. It includes a book, a poster, the costume and the logo."
+    }
+  },
+  {
+    slug: "red-camina",
+    num: "03",
     ph: "b",
     cover: "img/redcamina/cover.jpg",
     shots: { folder: "img/redcamina", key: "redcamina" },
@@ -143,7 +159,7 @@ const PROJECTS = [
   },
   {
     slug: "simposio-latinoamericano",
-    num: "03",
+    num: "04",
     ph: "g",
     cover: "img/simposio/cover.jpg",
     shots: { folder: "img/simposio", key: "simposio" },
@@ -155,22 +171,6 @@ const PROJECTS = [
     desc: {
       es: "Identidad y piezas gráficas de un simposio académico internacional realizado el 30 de septiembre y el 1 de octubre de 2025, de forma presencial y por Zoom entre Chile y Canadá. Incluye afiche, pendón y publicaciones para redes, con una composición de libros unidos por hilos de colores y pequeñas personas que caminan entre ellos.",
       en: "Identity and graphic pieces for an international academic symposium held on 30 September and 1 October 2025, in person and on Zoom between Chile and Canada. It includes a poster, a banner and social media posts, with a composition of books joined by coloured threads and small people walking between them."
-    }
-  },
-  {
-    slug: "kuruf",
-    num: "04",
-    ph: "y",
-    cover: "img/kuruf/cover.jpg",
-    shots: { folder: "img/kuruf", key: "kuruf" },
-    ratio: "4/5",
-    title: { es: "Kürüf", en: "Kürüf" },
-    kind: { es: "Libro · Afiche · Traje · Logo", en: "Book · Poster · Costume · Logo" },
-    year: { es: "2025", en: "2025" },
-    role: { es: "Estudiante creadora", en: "Student creator" },
-    desc: {
-      es: "Superhéroe ficticio que combate la contaminación del aire de Quintero, creado a partir de una investigación del territorio. Incluye un libro, un afiche, el traje y el logo.",
-      en: "A fictional superhero who fights air pollution in Quintero, created from research into the territory. It includes a book, a poster, the costume and the logo."
     }
   },
   {

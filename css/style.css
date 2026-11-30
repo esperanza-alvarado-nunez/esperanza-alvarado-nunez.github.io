@@ -204,3 +204,4 @@ main{padding-top:var(--header-h)}
 .collage-wrap.few{--rh:clamp(220px,25vw,380px)}
 .vid{padding:0 var(--pad) 10vh;display:flex;justify-content:center}
 .vid video{max-height:72vh;max-width:100%;background:#000}
+.collage-wrap.few .shot{flex:0 0 auto;width:calc(var(--r) * var(--rh));max-width:100%}
