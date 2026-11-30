@@ -61,8 +61,15 @@
   }
 
   /* ---------- páginas ---------- */
+  function marquee() {
+    const words = [SITE.name, ...t("marquee")];
+    const seq = words.map((w) => `<span>${esc(w)}</span><i>/</i>`).join("");
+    const group = `<div class="mq-group" aria-hidden="true">${seq.repeat(3)}</div>`;
+    return `<div class="marquee" role="presentation"><div class="mq-track">${group}${group}</div></div>`;
+  }
+
   function home() {
-    return `<main><section class="gallery">${PROJECTS.map((p) => `
+    return `<main>${marquee()}<section class="gallery">${PROJECTS.map((p) => `
       <a class="item reveal" href="proyecto.html?p=${p.slug}" data-speed="${(Math.random() * 0.5 + 0.2).toFixed(2)}">
         ${label(p)}${mediaBlock(p)}
         <div class="sub">${esc(p.kind[lang])}</div>

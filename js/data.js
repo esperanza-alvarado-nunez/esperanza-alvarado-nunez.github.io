@@ -31,6 +31,7 @@ const UI = {
     aboutIntro: "Soy estudiante de diseño con mención Visualidad y Medios en la Universidad de Chile, interesada en cómo el diseño puede transformar ideas en experiencias claras y significativas. Mi trabajo se desarrolla principalmente en branding, diseño editorial y proyectos de investigación, explorando formas de comunicar información de manera visual, comprensible y atractiva.",
     aboutIntro2: "Entiendo el diseño como un proceso que implica observar, investigar, experimentar y ajustar.",
     placeholderNote: "Imagen de relleno · aquí va tu material",
+    marquee: ["Diseño editorial", "Identidad de marca", "Diseño de información"],
     prev: "Anterior",
     next: "Siguiente",
     close: "Cerrar"
@@ -48,6 +49,7 @@ const UI = {
     aboutIntro: "I'm a design student specializing in Visuality and Media at Universidad de Chile, interested in how design can turn ideas into clear and meaningful experiences. My work focuses mainly on branding, editorial design and research projects, exploring ways of communicating information that are visual, understandable and appealing.",
     aboutIntro2: "I understand design as a process that involves observing, researching, experimenting and adjusting.",
     placeholderNote: "Placeholder image · your material goes here",
+    marquee: ["Editorial design", "Brand identity", "Information design"],
     prev: "Previous",
     next: "Next",
     close: "Close"

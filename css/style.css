@@ -199,9 +199,18 @@ main{padding-top:var(--header-h)}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;scroll-behavior:auto!important}
+  .mq-track{animation:none}
   .reveal{opacity:1;transform:none}
 }
 .collage-wrap.few{--rh:clamp(220px,25vw,380px)}
 .vid{padding:0 var(--pad) 10vh;display:flex;justify-content:center}
 .vid video{max-height:72vh;max-width:100%;background:#000}
 .collage-wrap.few .shot{flex:0 0 auto;width:calc(var(--r) * var(--rh));max-width:100%}
+.marquee{overflow:hidden;border-bottom:1px solid var(--line);padding:14px 0;margin-top:-1px}
+.mq-track{display:flex;width:max-content;animation:mq 60s linear infinite}
+.marquee:hover .mq-track{animation-play-state:paused}
+.mq-group{display:flex;flex:none;white-space:nowrap}
+.mq-group span,.mq-group i{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);font-style:normal}
+.mq-group i{margin:0 1.6em}
+@keyframes mq{to{transform:translateX(-50%)}}
+.gallery{padding-top:7vh}
