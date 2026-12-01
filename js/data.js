@@ -64,6 +64,11 @@ const ABOUT_ROWS = [
     items: [
       { title: { es: "Diseño, mención en Visualidad y Medios", en: "Design, specialization in Visuality and Media" },
         sub: { es: "Universidad de Chile", en: "Universidad de Chile" }, note: { es: "[2022 – Actualidad]", en: "[2022 – Present]" } },
+      { title: { es: "Práctica laboral", en: "Work placement" },
+        sub: { es: "Cincel", en: "Cincel" }, note: { es: "[2026]", en: "[2026]" } },
+      { title: { es: "Pasantía", en: "Internship" },
+        sub: { es: "Centro de Investigación Avanzada en Educación (CIAE), Universidad de Chile", en: "Center for Advanced Research in Education (CIAE), Universidad de Chile" },
+        note: { es: "[2026]", en: "[2026]" } },
       { title: { es: "Diploma de enseñanza media", en: "High school diploma" },
         sub: { es: "Liceo Experimental Manuel de Salas, Santiago", en: "Liceo Experimental Manuel de Salas, Santiago" }, note: { es: "[2021]", en: "[2021]" } },
       { title: { es: "Primer año de enseñanza media", en: "First year of high school" },
@@ -89,10 +94,10 @@ const ABOUT_ROWS = [
   {
     label: { es: "Programas", en: "Software" },
     items: [
-      { title: { es: "Illustrator", en: "Illustrator" }, dots: 4 },
-      { title: { es: "InDesign", en: "InDesign" }, dots: 4 },
+      { title: { es: "Illustrator", en: "Illustrator" }, dots: 5 },
+      { title: { es: "InDesign", en: "InDesign" }, dots: 5 },
       { title: { es: "Photoshop", en: "Photoshop" }, dots: 4 },
-      { title: { es: "Figma", en: "Figma" }, dots: 2 }
+      { title: { es: "Figma", en: "Figma" }, dots: 3 }
     ]
   },
   {
